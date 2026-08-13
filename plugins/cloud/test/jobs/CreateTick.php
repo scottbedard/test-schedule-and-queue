@@ -19,7 +19,14 @@ class CreateTick implements ShouldQueue
      */
     public function handle(): void
     {
-        sleep(10);
+        // 200 ms pause
+        usleep(200_000);
+
+        // 5 % chance of failure
+        if (mt_rand(1, 20) === 1) {
+            Log::warning('CreateTick job failed randomly.');
+            throw new \Exception('Random failure in CreateTick job');
+        }
 
         Tick::create();
     }
