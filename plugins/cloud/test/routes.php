@@ -5,7 +5,9 @@ use Cloud\Test\Models\Tick;
 use Illuminate\Support\Facades\Route;
 
 Route::get('queue-ticks', function () {
-    for ($i = 0; $i < 10; $i++) {
+    $count = (int) request('count', 10);
+
+    for ($i = 0; $i < $count; $i++) {
         CreateTick::dispatch();
     }
 
