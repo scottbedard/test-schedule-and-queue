@@ -20,3 +20,9 @@ Route::get('ticks', function () {
         'data' => Tick::all(),
     ], 200, [], JSON_PRETTY_PRINT);
 });
+
+Route::get('reset', function () {
+    Tick::truncate();
+
+    return redirect('/ticks');
+});
